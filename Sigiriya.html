@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigiriya Rock Fortress - TravelGo</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="./travel.css">
+    <style>
+        .subpage-hero {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(37,99,235,0.4) 100%), url('./sigiriya.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.04);
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="container navbar-container">
+            <a href="./travl.html" class="logo">
+                <i class="ri-compass-3-fill"></i> Travel<span>Go</span>
+            </a>
+            <div class="nav-actions">
+                <a href="./travl.html" class="btn btn-secondary"><i class="ri-arrow-left-line"></i> Back to Main Site</a>
+                <a href="./travl.html#explore-section" class="btn btn-primary"><i class="ri-calendar-check-line"></i> Book Tour</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="subpage-hero">
+        <div class="container">
+            <span class="badge badge-accent" style="font-size:0.9rem; padding:0.4rem 1rem; margin-bottom:1rem;">UNESCO World Heritage Site</span>
+            <h1 style="font-size: 3.5rem; font-weight:800; font-family:var(--font-heading);">Sigiriya Rock Fortress</h1>
+            <p style="font-size:1.2rem; max-width:600px; margin:0.5rem auto 0; opacity:0.9;"><i class="ri-map-pin-line"></i> Central Province, Matale District, Sri Lanka</p>
+        </div>
+    </div>
+
+    <main class="section-padding">
+        <div class="container" style="max-width: 900px;">
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; margin-bottom:3rem; box-shadow:var(--shadow-md);">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem; color:var(--primary);">Overview & Significance</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Sigiriya or Sinhagiri is an ancient rock fortress located near the town of Dambulla in the Central Province of Sri Lanka. Dominated by a massive column of granite approximately 180 meters (590 ft) high, Sigiriya is one of the best-preserved examples of ancient urban planning in Asia.
+                </p>
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-muted);">
+                    Selected by King Kashyapa (AD 477–495) for his new capital, he constructed his royal palace atop this sheer rock face and decorated its sides with vibrant frescoes. Halfway up the rock, he sculpted a gateway in the form of a gigantic lion, giving the site its name: <em>Siṃhagiri</em> (The Lion Rock).
+                </p>
+            </div>
+
+            <h3 style="font-size: 1.75rem; margin-bottom: 1rem;">Photo Gallery</h3>
+            <div class="gallery-grid">
+                <img src="./Sigiriya1.jpg" alt="Sigiriya 1">
+                <img src="./sigiriya2.jpg" alt="Sigiriya 2">
+                <img src="./sigiriya3.jpg" alt="Sigiriya 3">
+                <img src="./sigiriya4.jpg" alt="Sigiriya 4">
+                <img src="./sigiriya5.jpg" alt="Sigiriya 5">
+                <img src="./sigiriya6.jpg" alt="Sigiriya 6">
+            </div>
+
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; margin-top:3rem; box-shadow:var(--shadow-md);">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem; color:var(--primary);">Historical Chronicle</h2>
+                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1rem;">
+                    Evidence indicates human habitation around Sigiriya since prehistoric times during the Mesolithic period (circa 3000 BC). Buddhist monastic settlements were founded during the 3rd century BC in the surrounding rock caves.
+                </p>
+                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-muted);">
+                    According to the ancient chronicle <em>Cūḷavaṃsa</em>, King Kashyapa seized the throne in 477 AD. Fearing an attack from his half-brother Moggallana, Kashyapa moved the capital from Anuradhapura to Sigiriya, fortifying it with water gardens, defense ramparts, and luxury pavilions. After his fall in 495 AD, Moggallana returned the site to a Buddhist monastery complex, which survived until the 14th century.
+                </p>
+            </div>
+
+            <div style="text-align:center; margin-top:3rem;">
+                <a href="./travl.html" class="btn btn-primary" style="padding:1rem 2.5rem; font-size:1.1rem;">
+                    <i class="ri-arrow-left-line"></i> Return to TravelGo Main Platform
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background:var(--dark-bg); color:#94a3b8; padding:2rem 0; text-align:center; margin-top:4rem;">
+        <div class="container">
+            <p>&copy; 2026 TravelGo. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

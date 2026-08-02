@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo - Premium World & Sri Lanka Travel Platform</title>
+    <meta name="description" content="Discover, plan, and book unforgettable world travels and Sri Lanka adventures with TravelGo. Flights, luxury hotels, safaris, and custom itineraries.">
+    
+    <!-- Icons & Fonts CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Main Style -->
+    <link rel="stylesheet" href="./travel.css">
+</head>
+<body>
+
+    <!-- --- Header Navigation --- -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="#" class="logo">
+                <i class="ri-compass-3-fill"></i> Travel<span>Go</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#explore-section">Destinations</a></li>
+                <li><a href="#map-section">Interactive Map</a></li>
+                <li><a href="#planner-section">Trip Planner</a></li>
+                <li><a href="#reviews-section">Reviews</a></li>
+                <li><a href="#contact-section">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Currency Selector -->
+                <div class="currency-select-wrap">
+                    <select id="currency-select">
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="LKR">LKR (Rs)</option>
+                        <option value="JPY">JPY (¥)</option>
+                    </select>
+                </div>
+
+                <!-- Theme Toggle Button -->
+                <button class="btn-icon" id="theme-toggle" title="Toggle Light/Dark Theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+
+                <!-- Wishlist Drawer Trigger -->
+                <button class="btn-icon wishlist-btn-badge" id="wishlist-btn" title="Saved Wishlist">
+                    <i class="ri-heart-line"></i>
+                    <span class="wishlist-count" id="wishlist-count">0</span>
+                </button>
+
+                <!-- Quick Action CTA -->
+                <a href="#explore-section" class="btn btn-primary" style="display: none; @media(min-width: 768px){display:inline-flex;}">
+                    <i class="ri-flight-takeoff-line"></i> Explore Now
+                </a>
+
+                <!-- Mobile Navigation Toggle -->
+                <button class="mobile-toggle" id="mobile-toggle">
+                    <i class="ri-menu-3-line"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- --- Hero Section --- -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-tag">
+                <i class="ri-sparkles-line"></i> Discover the World & Sri Lanka's Wonders
+            </div>
+            <h1 class="hero-title">
+                Explore Extraordinary <span>Destinations</span> Across The Globe
+            </h1>
+            <p class="hero-subtitle">
+                Plan your dream adventure with curated luxury tours, ancient Sri Lankan landmarks, safari wildlife, and custom trip itineraries.
+            </p>
+
+            <!-- Search Engine Card -->
+            <div class="search-card">
+                <div class="search-tabs">
+                    <button class="search-tab-btn active" data-tab="hotels"><i class="ri-hotel-line"></i> Hotels</button>
+                    <button class="search-tab-btn" data-tab="flights"><i class="ri-flight-takeoff-line"></i> Flights</button>
+                    <button class="search-tab-btn" data-tab="tours"><i class="ri-earth-line"></i> Tour Packages</button>
+                    <button class="search-tab-btn" data-tab="cars"><i class="ri-car-line"></i> Car Rentals</button>
+                </div>
+
+                <form class="search-form">
+                    <div class="input-group">
+                        <label><i class="ri-map-pin-line"></i> Location</label>
+                        <input type="text" class="input-field" id="hero-search-input" placeholder="Where do you want to go?">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="ri-calendar-line"></i> Check-In</label>
+                        <input type="date" class="input-field" value="2026-09-01">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="ri-team-line"></i> Guests</label>
+                        <select class="input-field">
+                            <option>1 Traveler</option>
+                            <option selected>2 Travelers</option>
+                            <option>4+ Group</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="hero-search-btn" style="padding: 0.9rem 1.75rem;">
+                        <i class="ri-search-line"></i> Search
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Stats Section --- -->
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Happy Global Travelers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">120+</div>
+                <div class="stat-label">World & Local Destinations</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.9/5</div>
+                <div class="stat-label">Average Traveler Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Instant Concierge Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Destination Explorer Section --- -->
+    <section class="section-padding" id="explore-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Top Destinations</span>
+                <h2 class="section-title">Explore Featured Places</h2>
+                <p class="section-description">
+                    Handpicked ancient heritage sites in Sri Lanka and iconic world travel wonderlands.
+                </p>
+            </div>
+
+            <!-- Filter Controls Bar -->
+            <div class="filter-bar">
+                <div class="filter-categories">
+                    <button class="category-pill active" data-cat="all">All Places</button>
+                    <button class="category-pill" data-cat="culture">Cultural & Ancient</button>
+                    <button class="category-pill" data-cat="nature">Nature & Parks</button>
+                    <button class="category-pill" data-cat="wildlife">Wildlife Safari</button>
+                    <button class="category-pill" data-cat="mountains">Mountains & Peaks</button>
+                    <button class="category-pill" data-cat="beaches">Beaches & Islands</button>
+                </div>
+
+                <div class="filter-controls">
+                    <div style="display:flex; align-items:center; gap:0.5rem; flex-grow:1;">
+                        <i class="ri-search-line" style="color:var(--text-muted);"></i>
+                        <input type="text" class="input-field" id="search-dest-input" placeholder="Search by name..." style="padding:0.45rem 0.8rem; font-size:0.85rem;">
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                        <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Max:</span>
+                        <input type="range" id="price-range" min="50" max="2000" step="50" value="2000" style="width:100px;">
+                        <span id="price-range-val" style="font-size:0.85rem; font-weight:700; color:var(--primary);">$2,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Container -->
+            <div class="destination-grid" id="destination-grid">
+                <!-- Dynamically Populated by travel.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Interactive Map Section --- -->
+    <section class="section-padding map-section" id="map-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Interactive World Map</span>
+                <h2 class="section-title">Locate Your Next Adventure</h2>
+                <p class="section-description">Click on map markers to view instant tour details, pricing, and highlights.</p>
+            </div>
+            <div class="map-wrapper">
+                <div id="leaflet-map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Custom Trip Planner Section --- -->
+    <section class="section-padding" id="planner-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Itinerary Builder</span>
+                <h2 class="section-title">Build Your Custom Trip</h2>
+                <p class="section-description">Select destinations to build a multi-stop itinerary and calculate your total trip budget.</p>
+            </div>
+
+            <div class="planner-grid">
+                <div class="planner-controls">
+                    <h3>Available Destinations</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">Click '+' to add spots to your custom trip.</p>
+                    <div class="planner-select-grid" id="planner-select-grid">
+                        <!-- Populated by travel.js -->
+                    </div>
+                </div>
+
+                <div class="planner-summary-card">
+                    <h4 class="planner-summary-title"><i class="ri-route-line" style="color:var(--primary);"></i> Your Trip Itinerary</h4>
+                    <ul class="trip-spot-list" id="trip-spot-list">
+                        <!-- Populated by travel.js -->
+                    </ul>
+
+                    <div class="planner-total-box">
+                        <small style="color:var(--text-muted); text-transform:uppercase; font-weight:700;">Estimated Total Budget</small>
+                        <div class="planner-total-amount" id="planner-total-cost">$0</div>
+                    </div>
+
+                    <div style="display:flex; gap:0.75rem;">
+                        <button class="btn btn-primary" id="save-trip-btn" style="flex:1;"><i class="ri-save-line"></i> Save Trip</button>
+                        <button class="btn btn-secondary" id="clear-trip-btn" title="Reset Itinerary"><i class="ri-refresh-line"></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Community Reviews Section --- -->
+    <section class="section-padding" id="reviews-section" style="background:var(--bg-card); border-top:1px solid var(--border-color);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Traveler Voices</span>
+                <h2 class="section-title">Community Reviews</h2>
+                <p class="section-description">See what fellow global adventurers have to say about their TravelGo experiences.</p>
+            </div>
+
+            <div class="reviews-grid" id="reviews-container">
+                <!-- Populated by travel.js -->
+            </div>
+
+            <!-- Leave a Review Form -->
+            <div class="add-review-box">
+                <h3 style="text-align:center; margin-bottom:0.5rem;">Leave Your Review</h3>
+                <p style="text-align:center; color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Share your recent journey with the TravelGo community.</p>
+
+                <form id="add-review-form">
+                    <div style="text-align:center;">
+                        <div class="star-rating-picker" id="star-picker">
+                            <i class="ri-star-fill selected" data-star="1"></i>
+                            <i class="ri-star-fill selected" data-star="2"></i>
+                            <i class="ri-star-fill selected" data-star="3"></i>
+                            <i class="ri-star-fill selected" data-star="4"></i>
+                            <i class="ri-star-fill selected" data-star="5"></i>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                        <input type="text" class="input-field" id="rev-name" placeholder="Your Name" required>
+                        <input type="text" class="input-field" id="rev-location" placeholder="Your Country/City" required>
+                    </div>
+                    <textarea class="input-field" id="rev-comment" rows="3" placeholder="Tell us about your trip experience..." required style="margin-bottom:1rem;"></textarea>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Submit Review <i class="ri-send-plane-fill"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Newsletter Section --- -->
+    <section class="section-padding" id="contact-section">
+        <div class="container">
+            <div class="newsletter-card">
+                <h2 class="newsletter-title">Subscribe & Get 10% OFF</h2>
+                <p class="newsletter-desc">
+                    Join over 50,000+ travelers. Receive exclusive travel deals, secret tour discounts, and Sri Lanka guidebooks directly in your inbox. Use promo code <strong>TRAVELGO10</strong> on your first booking!
+                </p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Enter your email address..." required>
+                    <button type="submit" class="btn btn-accent">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Footer --- -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <i class="ri-compass-3-fill"></i> Travel<span>Go</span>
+                    </a>
+                    <p>
+                        Your trusted gateway to world travel adventures, luxury retreats, and authentic Sri Lankan cultural heritage. Book flights, hotels, and tours with confidence.
+                    </p>
+                    <div style="display:flex; gap:0.75rem; font-size:1.2rem;">
+                        <a href="#" style="color:#fff;"><i class="ri-facebook-circle-fill"></i></a>
+                        <a href="#" style="color:#fff;"><i class="ri-instagram-fill"></i></a>
+                        <a href="#" style="color:#fff;"><i class="ri-twitter-fill"></i></a>
+                        <a href="#" style="color:#fff;"><i class="ri-youtube-fill"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#explore-section">Destinations</a></li>
+                        <li><a href="#planner-section">Trip Planner</a></li>
+                        <li><a href="#reviews-section">Traveler Reviews</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Sri Lanka Highlights</h4>
+                    <ul class="footer-links">
+                        <li><a href="./Sigiriya.html" target="_blank">Sigiriya Rock Fortress</a></li>
+                        <li><a href="./Horton Plains.html" target="_blank">Horton Plains National Park</a></li>
+                        <li><a href="./Yala.html" target="_blank">Yala Wildlife Safari</a></li>
+                        <li><a href="./Reverston.html" target="_blank">Riverston Peak Hiking</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="ri-mail-line"></i> support@travelgo.com</li>
+                        <li><i class="ri-phone-line"></i> +94 35 123 4567</li>
+                        <li><i class="ri-map-pin-line"></i> Colombo, Sri Lanka</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 TravelGo Inc. All rights reserved.</p>
+                <div style="display:flex; gap:1rem;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Help Center</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- Slide-Out Wishlist Drawer --- -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="wishlist-drawer" id="wishlist-drawer">
+        <div class="drawer-header">
+            <h3><i class="ri-heart-fill" style="color:var(--danger);"></i> Saved Wishlist</h3>
+            <button class="btn-icon" id="close-wishlist"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="drawer-body" id="wishlist-drawer-body">
+            <!-- Populated by travel.js -->
+        </div>
+    </aside>
+
+    <!-- --- Destination Detail Modal --- -->
+    <div class="modal-backdrop" id="dest-modal-backdrop">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="close-dest-modal"><i class="ri-close-line"></i></button>
+            <div id="dest-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- --- Step-by-Step Booking Modal --- -->
+    <div class="modal-backdrop" id="booking-modal-backdrop">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="close-booking-modal"><i class="ri-close-line"></i></button>
+            <div id="booking-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- --- Toast Notification Container --- -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Leaflet JS & App Script -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="./travel.js"></script>
+</body>
+</html>

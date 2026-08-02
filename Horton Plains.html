@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horton Plains & World's End - TravelGo</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="./travel.css">
+    <style>
+        .subpage-hero {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(37,99,235,0.4) 100%), url('./Horton Plains.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.04);
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="container navbar-container">
+            <a href="./travl.html" class="logo">
+                <i class="ri-compass-3-fill"></i> Travel<span>Go</span>
+            </a>
+            <div class="nav-actions">
+                <a href="./travl.html" class="btn btn-secondary"><i class="ri-arrow-left-line"></i> Back to Main Site</a>
+                <a href="./travl.html#explore-section" class="btn btn-primary"><i class="ri-calendar-check-line"></i> Book Tour</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="subpage-hero">
+        <div class="container">
+            <span class="badge badge-accent" style="font-size:0.9rem; padding:0.4rem 1rem; margin-bottom:1rem;">Cloud Forest & National Park</span>
+            <h1 style="font-size: 3.5rem; font-weight:800; font-family:var(--font-heading);">Horton Plains National Park</h1>
+            <p style="font-size:1.2rem; max-width:600px; margin:0.5rem auto 0; opacity:0.9;"><i class="ri-map-pin-line"></i> Central Highlands, Nuwara Eliya, Sri Lanka</p>
+        </div>
+    </div>
+
+    <main class="section-padding">
+        <div class="container" style="max-width: 900px;">
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; margin-bottom:3rem; box-shadow:var(--shadow-md);">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem; color:var(--primary);">Highland Sanctuary & World's End</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Horton Plains National Park is a protected national park in the central highlands of Sri Lanka designated in 1988. Situated at an elevation of 2,100–2,300 meters (6,900–7,500 ft), it encompasses montane grassland and misty cloud forest, rich in endemic biodiversity.
+                </p>
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-muted);">
+                    The plains form the headwaters of three major Sri Lankan rivers: the Mahaweli, Kelani, and Walawe. Among its most famous tourist attractions are the sheer precipice of <strong>World's End</strong> (an 880m vertical drop) and the scenic cascading <strong>Baker's Falls</strong>.
+                </p>
+            </div>
+
+            <h3 style="font-size: 1.75rem; margin-bottom: 1rem;">Photo Gallery</h3>
+            <div class="gallery-grid">
+                <img src="./116-1024x683.jpg" alt="Horton Plains 1">
+                <img src="./20180125_065634-1024x576.jpg" alt="Horton Plains 2">
+                <img src="./2b.jpg" alt="Horton Plains 3">
+                <img src="./Horton-Plains-National-Park-Cover-Photo-840x425.jpg" alt="Horton Plains 4">
+                <img src="./horton-plains-national-park.jpg" alt="Horton Plains 5">
+                <img src="./horton-plains-national.jpg" alt="Horton Plains 6">
+            </div>
+
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; margin-top:3rem; box-shadow:var(--shadow-md);">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem; color:var(--primary);">History & Cultural Folklore</h2>
+                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1rem;">
+                    Originally named <em>Maha Eliya Thenna</em> ("The Great Open Plain"), the area was renamed during the British colonial era after Sir Robert Wilmot-Horton, Governor of Ceylon from 1831 to 1837. Stone tools dating back to the prehistoric Balangoda culture have been discovered here.
+                </p>
+                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-muted);">
+                    In local Ramayana legend, it is believed that Hanuman set fire to the plains, giving the soil its characteristic dark organic upper layer. In July 2010, the Central Highlands of Sri Lanka including Horton Plains was officially inscribed on the UNESCO World Heritage List.
+                </p>
+            </div>
+
+            <div style="text-align:center; margin-top:3rem;">
+                <a href="./travl.html" class="btn btn-primary" style="padding:1rem 2.5rem; font-size:1.1rem;">
+                    <i class="ri-arrow-left-line"></i> Return to TravelGo Main Platform
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background:var(--dark-bg); color:#94a3b8; padding:2rem 0; text-align:center; margin-top:4rem;">
+        <div class="container">
+            <p>&copy; 2026 TravelGo. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

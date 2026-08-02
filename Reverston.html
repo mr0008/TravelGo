@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riverston Peak - TravelGo</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="./travel.css">
+    <style>
+        .subpage-hero {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(37,99,235,0.4) 100%), url('./reverston.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.04);
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="container navbar-container">
+            <a href="./travl.html" class="logo">
+                <i class="ri-compass-3-fill"></i> Travel<span>Go</span>
+            </a>
+            <div class="nav-actions">
+                <a href="./travl.html" class="btn btn-secondary"><i class="ri-arrow-left-line"></i> Back to Main Site</a>
+                <a href="./travl.html#explore-section" class="btn btn-primary"><i class="ri-calendar-check-line"></i> Book Trek</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="subpage-hero">
+        <div class="container">
+            <span class="badge badge-accent" style="font-size:0.9rem; padding:0.4rem 1rem; margin-bottom:1rem;">Knuckles Range Hiking</span>
+            <h1 style="font-size: 3.5rem; font-weight:800; font-family:var(--font-heading);">Riverston Peak & Mini World's End</h1>
+            <p style="font-size:1.2rem; max-width:600px; margin:0.5rem auto 0; opacity:0.9;"><i class="ri-map-pin-line"></i> Matale District, Knuckles Range, Sri Lanka</p>
+        </div>
+    </div>
+
+    <main class="section-padding">
+        <div class="container" style="max-width: 900px;">
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; margin-bottom:3rem; box-shadow:var(--shadow-md);">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem; color:var(--primary);">Highland Ridge & Scenic Vistas</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Riverston is a breathtaking natural destination located in the central highlands of Sri Lanka within the UNESCO Knuckles Mountain Range. Famous for mist-enshrouded ridge walks, refreshing mountain breezes, and rich endemic plant life.
+                </p>
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-muted);">
+                    Near Riverston lies <strong>Pitawala Pathana</strong> and <strong>Mini World's End</strong>, a sheer cliff viewpoint providing dramatic panoramic vistas over surrounding tea estates and cloud-capped mountain peaks.
+                </p>
+            </div>
+
+            <h3 style="font-size: 1.75rem; margin-bottom: 1rem;">Mountain Photo Gallery</h3>
+            <div class="gallery-grid">
+                <img src="./reverston.jpg" alt="Riverston 1">
+                <img src="./reverston1.jpg" alt="Riverston 2">
+                <img src="./reverston2.jpg" alt="Riverston 3">
+                <img src="./reverston3.jpg" alt="Riverston 4">
+                <img src="./reverston4.jpg" alt="Riverston 5">
+                <img src="./reverston5.JPG" alt="Riverston 6">
+            </div>
+
+            <div style="text-align:center; margin-top:3rem;">
+                <a href="./travl.html" class="btn btn-primary" style="padding:1rem 2.5rem; font-size:1.1rem;">
+                    <i class="ri-arrow-left-line"></i> Return to TravelGo Main Platform
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background:var(--dark-bg); color:#94a3b8; padding:2rem 0; text-align:center; margin-top:4rem;">
+        <div class="container">
+            <p>&copy; 2026 TravelGo. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
